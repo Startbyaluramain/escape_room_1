@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Escape Room: Porta de Firewall 1</title>
-  <!-- Tipografia Oficial EFAF (Instrument Sans + Bai Jamjuree) + Monoespaçada Retrô -->
+  <!-- Tipografia Oficial EFAF (Instrument Sans + Bai Jamjuree) + Mono para detalhes de terminal -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Instrument+Sans:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================================
-       IDENTIDADE VISUAL EFAF (START BY ALURA) + RETRO-TECH Y2K
+       IDENTIDADE VISUAL EFAF (START BY ALURA) + RETRO-TECH / Y2K
        ========================================================= */
     :root {
       /* Cores Primárias EFAF */
@@ -30,11 +30,15 @@
       --efaf-yellow: #eeb637;
       --efaf-offwhite: #f9f9f9;
 
-      /* Tons auxiliares de superfície retrô */
-      --ui-surface: #f9f9f9;
-      --ui-surface-muted: #eceef2;
-      --ui-border: #19151e;
-      --ui-shadow: #19151e;
+      /* Gradientes EFAF */
+      --grad-bg: linear-gradient(135deg, #ffe1f6 0%, #b8e2ed 48%, #57a7f1 100%);
+      --grad-titlebar: linear-gradient(90deg, #6bbd4a 0%, #2c98d4 100%);
+      --grad-victory: linear-gradient(90deg, #6bbd4a 0%, #2c98d4 55%, #d649c5 100%);
+      --grad-lime: linear-gradient(90deg, #a4cd45 0%, #e6e000 100%);
+
+      /* Superfícies Retrô-Tech */
+      --surface-panel: #f0f3f7;
+      --border-main: #19151e;
     }
 
     * {
@@ -45,29 +49,23 @@
       -webkit-user-select: auto;
     }
 
-    h1, h2, h3, .font-title {
+    h1, h2, h3, .title-bar, .victory-header-banner, .folder-name {
       font-family: 'Instrument Sans', sans-serif;
-      letter-spacing: -0.02em;
-    }
-
-    .font-mono {
-      font-family: 'Share Tech Mono', 'Courier New', monospace;
     }
 
     body {
-      /* Gradiente EFAF + Grid Blueprint (Retro-tech / Y2K) */
       background-color: #b8e2ed;
       background-image:
-        linear-gradient(rgba(25, 21, 30, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(25, 21, 30, 0.08) 1px, transparent 1px),
-        linear-gradient(135deg, #ffe1f6 0%, #b8e2ed 50%, #57a7f1 100%);
+        linear-gradient(to right, rgba(25, 21, 30, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(25, 21, 30, 0.08) 1px, transparent 1px),
+        var(--grad-bg);
       background-size: 28px 28px, 28px 28px, 100% 100%;
       background-attachment: fixed;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 16px;
+      padding: 18px 16px;
       color: var(--efaf-black);
     }
 
@@ -75,9 +73,9 @@
     .retro-topbar {
       width: 100%;
       max-width: 920px;
-      background: var(--ui-surface);
-      border: 2.5px solid var(--ui-border);
-      border-radius: 10px;
+      background: var(--efaf-offwhite);
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
       padding: 8px 14px;
       display: flex;
       justify-content: space-between;
@@ -85,9 +83,9 @@
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
-      font-weight: 700;
-      font-size: 14px;
-      box-shadow: 4px 4px 0px var(--ui-shadow);
+      font-weight: 600;
+      font-size: 13px;
+      box-shadow: 4px 4px 0px var(--border-main);
     }
 
     .retro-topbar .title {
@@ -95,20 +93,25 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 15px;
     }
 
+    .sys-exe-name {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Badge estilo Sticker Pílula EFAF */
     .status-badge {
       background: var(--efaf-yellow);
       color: var(--efaf-black);
-      border: 2px solid var(--ui-border);
+      border: 2px solid var(--border-main);
       padding: 2px 12px;
       border-radius: 999px;
       font-family: 'Instrument Sans', sans-serif;
       font-weight: 700;
       font-size: 12px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.5px;
     }
 
     .status-badge.unlocked {
@@ -116,32 +119,63 @@
       color: var(--efaf-black);
     }
 
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clock-pill {
+      background: var(--efaf-black);
+      color: var(--efaf-green);
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
     /* Janela Principal do Escape Room */
     .main-window {
       width: 100%;
       max-width: 920px;
-      background: var(--ui-surface);
-      border: 3px solid var(--ui-border);
-      border-radius: 12px;
-      box-shadow: 6px 6px 0px var(--ui-shadow);
+      background: var(--efaf-offwhite);
+      border: 3px solid var(--border-main);
+      border-radius: 8px;
+      box-shadow: 7px 7px 0px var(--border-main);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    /* Barra de Título Retrô com Gradiente EFAF */
+    /* Barra de Título Retrô-Tech EFAF */
     .title-bar {
-      background: linear-gradient(90deg, var(--efaf-green) 0%, var(--efaf-blue) 100%);
+      background: var(--grad-titlebar);
       color: var(--efaf-black);
-      padding: 10px 14px;
-      border-bottom: 3px solid var(--ui-border);
+      padding: 9px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'Instrument Sans', sans-serif;
       font-weight: 700;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.3px;
       font-size: 15px;
+      border-bottom: 2.5px solid var(--border-main);
+    }
+
+    .title-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dev-tag {
+      background: var(--efaf-black);
+      color: var(--efaf-offwhite);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
     }
 
     .title-bar-controls {
@@ -154,18 +188,18 @@
       height: 24px;
       background: var(--efaf-offwhite);
       color: var(--efaf-black);
-      border: 2px solid var(--ui-border);
-      border-radius: 5px;
-      box-shadow: 2px 2px 0px var(--ui-shadow);
-      font-family: 'Share Tech Mono', monospace;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      box-shadow: 2px 2px 0px var(--border-main);
+      font-family: 'Instrument Sans', sans-serif;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       line-height: 1;
-      transition: transform 0.08s, box-shadow 0.08s;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
     }
 
     .win-btn:hover {
@@ -174,23 +208,29 @@
 
     .win-btn:active {
       transform: translate(2px, 2px);
-      box-shadow: 0px 0px 0px var(--ui-shadow);
+      box-shadow: 0px 0px 0px var(--border-main);
+    }
+
+    .sound-btn {
+      padding: 0 10px;
+      font-size: 12px;
+      height: 26px;
     }
 
     /* Abas de Navegação das 3 Fases */
     .tab-bar {
       display: flex;
-      background: var(--ui-surface-muted);
+      background: var(--surface-panel);
       padding: 10px 12px 0 12px;
       gap: 6px;
-      border-bottom: 2.5px solid var(--ui-border);
+      border-bottom: 2.5px solid var(--border-main);
     }
 
     .tab-button {
       padding: 9px 18px;
-      background: #dce2ea;
+      background: #dfe6ee;
       color: var(--efaf-black);
-      border: 2.5px solid var(--ui-border);
+      border: 2.5px solid var(--border-main);
       border-bottom: none;
       border-top-left-radius: 8px;
       border-top-right-radius: 8px;
@@ -200,39 +240,39 @@
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       position: relative;
-      top: 2.5px;
-      transition: background 0.15s, transform 0.1s;
+      top: 2px;
+      transition: background 0.15s ease;
     }
 
     .tab-button:hover:not(.locked):not(.active) {
-      background: #e9eff7;
+      background: #ffe1f6;
     }
 
     .tab-button.active {
-      background: var(--ui-surface);
+      background: var(--efaf-offwhite);
       top: 2.5px;
-      padding-top: 10px;
+      padding-top: 11px;
       padding-bottom: 11px;
       box-shadow: inset 0 4px 0 var(--efaf-pink);
       z-index: 2;
     }
 
     .tab-button.locked {
-      color: #6b6874;
-      background: #dfe3e8;
+      color: #6b7280;
+      background: #e5e7eb;
       cursor: not-allowed;
-      opacity: 0.78;
+      opacity: 0.75;
     }
 
     .tab-button.completed {
-      background: var(--efaf-green);
-      color: var(--efaf-black);
+      color: var(--efaf-green-text);
+      background: #e8f7e2;
     }
 
     .tab-button.completed.active {
-      background: var(--ui-surface);
+      background: var(--efaf-offwhite);
       box-shadow: inset 0 4px 0 var(--efaf-green);
     }
 
@@ -240,8 +280,8 @@
     .tab-content {
       display: none;
       padding: 20px;
-      min-height: 480px;
-      background: var(--ui-surface);
+      min-height: 490px;
+      background: var(--efaf-offwhite);
       position: relative;
     }
 
@@ -251,40 +291,63 @@
 
     /* Painel de Cabeçalho da Fase */
     .sunken-panel {
-      background: var(--ui-surface-muted);
-      border: 2px solid var(--ui-border);
-      border-left: 6px solid var(--efaf-blue);
-      border-radius: 8px;
+      background: var(--surface-panel);
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      box-shadow: inset 2px 2px 0px rgba(25, 21, 30, 0.08);
       padding: 12px 16px;
       margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .sunken-panel h2 {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--efaf-black);
       margin: 0;
     }
 
-    .banner-warning {
-      background: #fef5dc;
-      border: 2px solid var(--ui-border);
-      border-left: 6px solid var(--efaf-yellow);
-      border-radius: 8px;
+    .phase-pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border-main);
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
       color: var(--efaf-black);
-      padding: 12px 14px;
+    }
+
+    .phase-pill.pink { background: var(--efaf-pink); }
+    .phase-pill.blue { background: var(--efaf-blue); }
+    .phase-pill.green { background: var(--efaf-green); }
+
+    /* Banner de Instrução (Sempre texto preto sobre amarelo/azul claro) */
+    .banner-warning {
+      background: var(--efaf-yellow);
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0px var(--border-main);
+      color: var(--efaf-black);
+      padding: 11px 14px;
       font-weight: 600;
       font-size: 14px;
       line-height: 1.45;
       margin-bottom: 14px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
     }
 
-    .banner-info {
-      background: #e2f3fb;
-      border-left-color: var(--efaf-blue);
+    .banner-warning.info-blue {
+      background: #b8e2ed;
+      color: var(--efaf-black);
     }
 
     /* =========================================================
@@ -299,42 +362,60 @@
     .invisible-box {
       background-color: #ffffff;
       color: #ffffff;
-      border: 2.5px dashed var(--ui-border);
-      border-radius: 8px;
-      padding: 16px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
+      box-shadow: inset 3px 3px 0px rgba(25, 21, 30, 0.12);
+      padding: 18px;
       font-family: 'Share Tech Mono', monospace;
       font-size: 15px;
       line-height: 1.65;
-      min-height: 140px;
+      min-height: 145px;
       user-select: text;
       -webkit-user-select: text;
       cursor: text;
       position: relative;
       word-break: break-word;
-      box-shadow: inset 3px 3px 0px rgba(25, 21, 30, 0.08);
     }
 
-    /* Quando selecionado pelo mouse, o texto é revelado com destaque EFAF */
+    /* Quando selecionado pelo mouse, o texto é revelado em alto contraste EFAF */
     .invisible-box::selection {
-      background-color: var(--efaf-black);
-      color: var(--efaf-green);
+      background-color: var(--efaf-blue-text);
+      color: #ffffff;
     }
     .invisible-box::-moz-selection {
-      background-color: var(--efaf-black);
-      color: var(--efaf-green);
+      background-color: var(--efaf-blue-text);
+      color: #ffffff;
     }
 
     .selection-action-bar {
       margin-top: 8px;
-      background: var(--ui-surface-muted);
-      border: 2px solid var(--ui-border);
-      border-radius: 8px;
+      background: var(--surface-panel);
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
       padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .selection-preview-box {
+      background: #ffffff;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      min-height: 28px;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #5a6270;
+      font-style: italic;
+      display: flex;
+      align-items: center;
     }
 
     .terminal-input-row {
@@ -349,28 +430,29 @@
       flex: 1;
       min-width: 220px;
       padding: 10px 14px;
-      font-family: 'Share Tech Mono', monospace;
       font-size: 15px;
+      font-family: 'Bai Jamjuree', sans-serif;
       background: #ffffff;
       color: var(--efaf-black);
-      border: 2.5px solid var(--ui-border);
-      border-radius: 8px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
       box-shadow: inset 2px 2px 0px rgba(25, 21, 30, 0.1);
       outline: none;
-      font-weight: bold;
+      font-weight: 600;
     }
 
     .terminal-input:focus {
-      border-color: var(--efaf-blue);
+      border-color: var(--efaf-blue-text);
       box-shadow: 0 0 0 3px rgba(44, 152, 212, 0.25);
     }
 
+    /* Botão Retrô-Tech EFAF */
     .retro-btn {
       background: var(--efaf-offwhite);
       color: var(--efaf-black);
-      border: 2.5px solid var(--ui-border);
-      border-radius: 8px;
-      box-shadow: 3px 3px 0px var(--ui-shadow);
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0px var(--border-main);
       padding: 8px 18px;
       font-family: 'Instrument Sans', sans-serif;
       font-weight: 700;
@@ -380,50 +462,58 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.08s, box-shadow 0.08s, background 0.12s;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
     }
 
     .retro-btn:hover:not(:disabled) {
       background: var(--efaf-yellow);
     }
 
-    .retro-btn:active:not(:disabled) {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--ui-shadow);
-    }
-
-    .retro-btn-primary {
+    .retro-btn.primary {
       background: var(--efaf-green);
       color: var(--efaf-black);
     }
 
-    .retro-btn-primary:hover:not(:disabled) {
+    .retro-btn.primary:hover:not(:disabled) {
       background: #7cd15a;
+    }
+
+    .retro-btn.secondary {
+      background: var(--efaf-blue);
+      color: var(--efaf-black);
+    }
+
+    .retro-btn.secondary:hover:not(:disabled) {
+      background: #47aee4;
+    }
+
+    .retro-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 0px 0px 0px var(--border-main);
     }
 
     .feedback-msg {
       margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
+      padding: 11px 14px;
+      border-radius: 6px;
       font-weight: 600;
       font-size: 14px;
       display: none;
+      box-shadow: 3px 3px 0px var(--border-main);
     }
 
     .feedback-msg.error {
       display: block;
-      background: #fdeceb;
-      color: var(--efaf-black);
+      background: #fde8e7;
+      color: #8f1d14;
       border: 2px solid var(--efaf-red);
-      border-left: 6px solid var(--efaf-red);
     }
 
     .feedback-msg.success {
       display: block;
-      background: #eaf8e4;
-      color: var(--efaf-black);
+      background: #e6f6e0;
+      color: var(--efaf-green-text);
       border: 2px solid var(--efaf-green-text);
-      border-left: 6px solid var(--efaf-green);
     }
 
     /* =========================================================
@@ -435,57 +525,56 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       background: var(--efaf-black);
       color: var(--efaf-offwhite);
-      border: 2.5px solid var(--ui-border);
-      border-bottom: none;
-      border-top-left-radius: 8px;
-      border-top-right-radius: 8px;
       font-family: 'Share Tech Mono', monospace;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px 6px 0 0;
     }
 
     .popup-arena {
       width: 100%;
       height: 380px;
-      background-color: #19151e;
+      background-color: #1f1b26;
       background-image:
-        linear-gradient(rgba(44, 152, 212, 0.16) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(44, 152, 212, 0.16) 1px, transparent 1px);
+        linear-gradient(to right, rgba(44, 152, 212, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(44, 152, 212, 0.2) 1px, transparent 1px);
       background-size: 24px 24px;
-      border: 2.5px solid var(--ui-border);
-      border-bottom-left-radius: 8px;
-      border-bottom-right-radius: 8px;
+      border: 2.5px solid var(--border-main);
+      border-top: none;
+      border-radius: 0 0 6px 6px;
       position: relative;
       overflow: hidden;
-      margin: 0 0 12px;
+      margin: 0 0 12px 0;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5);
     }
 
-    /* Janela de Vírus Vermelho (EFAF Red) */
+    /* Janela de Vírus Vermelho EFAF */
     .virus-window {
       position: absolute;
-      width: 96px;
+      width: 94px;
       height: 82px;
       background: var(--efaf-red);
-      border: 2px solid var(--efaf-black);
-      border-radius: 6px;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
       box-shadow: 3px 3px 0px #000000;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       user-select: none;
       z-index: 10;
-      overflow: hidden;
       transition: transform 0.1s ease;
+      overflow: hidden;
     }
 
     .virus-header {
       background: var(--efaf-black);
-      color: var(--efaf-yellow);
+      color: var(--efaf-offwhite);
       font-family: 'Share Tech Mono', monospace;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: bold;
       padding: 3px 5px;
       display: flex;
@@ -500,22 +589,23 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: var(--efaf-black);
+      color: var(--efaf-offwhite);
       font-family: 'Instrument Sans', sans-serif;
       font-weight: 700;
       font-size: 22px;
-      line-height: 1.1;
+      line-height: 1;
+      gap: 2px;
       pointer-events: none;
     }
 
     .virus-body span {
-      font-family: 'Share Tech Mono', monospace;
       font-size: 10px;
       color: var(--efaf-black);
-      background: rgba(249, 249, 249, 0.7);
-      padding: 1px 5px;
-      border-radius: 3px;
-      margin-top: 2px;
+      background: var(--efaf-yellow);
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-main);
+      font-weight: 700;
     }
 
     /* =========================================================
@@ -524,32 +614,33 @@
     .folders-zone {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     .folder-dropzone {
-      background: var(--ui-surface-muted);
-      border: 2.5px dashed var(--ui-border);
-      border-top: 6px solid var(--efaf-blue);
+      background: var(--efaf-offwhite);
+      border: 2.5px dashed var(--border-main);
       padding: 14px 10px;
-      min-height: 142px;
+      min-height: 145px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      border-radius: 10px;
-      transition: all 0.18s;
+      border-radius: 8px;
+      box-shadow: 3px 3px 0px rgba(25, 21, 30, 0.15);
+      transition: all 0.15s ease;
     }
 
-    #folder-DOCUMENTOS { border-top-color: var(--efaf-blue); }
-    #folder-IMAGENS { border-top-color: var(--efaf-pink); }
-    #folder-PROGRAMAS { border-top-color: var(--efaf-green); }
+    #folder-DOCUMENTOS { border-top: 6px solid var(--efaf-blue); }
+    #folder-IMAGENS { border-top: 6px solid var(--efaf-pink); }
+    #folder-PROGRAMAS { border-top: 6px solid var(--efaf-green); }
 
     .folder-dropzone.drag-hover {
-      background: #fef5dc;
+      background: #fff7dc;
+      border-color: var(--border-main);
       border-style: solid;
-      box-shadow: 4px 4px 0px var(--ui-shadow);
+      box-shadow: 4px 4px 0px var(--efaf-yellow);
       transform: translateY(-2px);
     }
 
@@ -559,7 +650,6 @@
     }
 
     .folder-name {
-      font-family: 'Instrument Sans', sans-serif;
       font-size: 14px;
       font-weight: 700;
       color: var(--efaf-black);
@@ -568,20 +658,19 @@
     }
 
     .folder-rule {
-      font-family: 'Share Tech Mono', monospace;
       font-size: 11px;
-      color: #4a4654;
+      color: #4b5563;
       text-align: center;
+      margin-bottom: 8px;
     }
 
     .folder-count {
       margin-top: auto;
-      font-family: 'Instrument Sans', sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      background: var(--efaf-offwhite);
+      background: var(--surface-panel);
       color: var(--efaf-black);
-      border: 2px solid var(--ui-border);
+      border: 1.5px solid var(--border-main);
       padding: 2px 10px;
       border-radius: 999px;
     }
@@ -590,11 +679,11 @@
     .files-pool-container {
       background-color: var(--efaf-black);
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
       background-size: 20px 20px;
-      border: 2.5px solid var(--ui-border);
-      border-radius: 10px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 8px;
       padding: 16px;
       min-height: 185px;
     }
@@ -623,8 +712,8 @@
       width: 158px;
       background: var(--efaf-offwhite);
       color: var(--efaf-black);
-      border: 2px solid var(--ui-border);
-      border-radius: 8px;
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
       padding: 8px 10px;
       display: flex;
       align-items: center;
@@ -632,10 +721,9 @@
       cursor: grab;
       user-select: none;
       box-shadow: 3px 3px 0px var(--efaf-blue);
-      font-family: 'Share Tech Mono', monospace;
       font-size: 12px;
-      font-weight: bold;
-      transition: transform 0.1s, box-shadow 0.1s;
+      font-weight: 600;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
     .file-card:hover {
@@ -645,17 +733,19 @@
 
     .file-card:active {
       cursor: grabbing;
-      transform: translate(1px, 1px);
+      transform: translate(2px, 2px);
       box-shadow: 1px 1px 0px var(--efaf-pink);
     }
 
     .file-icon {
-      font-size: 22px;
+      font-size: 20px;
     }
 
     .file-name {
       word-break: break-all;
       line-height: 1.25;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11.5px;
     }
 
     /* =========================================================
@@ -665,8 +755,7 @@
       display: none;
       position: fixed;
       top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(25, 21, 30, 0.82);
-      backdrop-filter: blur(2px);
+      background: rgba(25, 21, 30, 0.85);
       z-index: 10000;
       align-items: center;
       justify-content: center;
@@ -679,39 +768,38 @@
     }
 
     @keyframes flashScreen {
-      0% { background: rgba(107, 189, 74, 0.7); }
-      50% { background: rgba(249, 249, 249, 0.8); }
-      100% { background: rgba(25, 21, 30, 0.82); }
+      0% { background: var(--efaf-green); }
+      50% { background: #ffe1f6; }
+      100% { background: rgba(25, 21, 30, 0.85); }
     }
 
     .victory-window {
-      background: var(--ui-surface);
-      border: 3px solid var(--ui-border);
-      border-radius: 12px;
+      background: var(--efaf-offwhite);
+      border: 3px solid var(--border-main);
+      border-radius: 10px;
       max-width: 660px;
       width: 100%;
       max-height: 92vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 8px 8px 0px var(--efaf-green);
+      box-shadow: 8px 8px 0px var(--efaf-pink);
       text-align: center;
       overflow: hidden;
     }
 
     .victory-header-banner {
-      background: linear-gradient(90deg, var(--efaf-green) 0%, var(--efaf-blue) 100%);
+      background: var(--grad-victory);
       color: var(--efaf-black);
       padding: 14px 18px;
       font-size: 20px;
-      font-family: 'Instrument Sans', sans-serif;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      border-bottom: 3px solid var(--ui-border);
+      letter-spacing: 0.5px;
+      border-bottom: 3px solid var(--border-main);
       flex-shrink: 0;
     }
 
     .victory-body {
-      padding: 20px 22px;
+      padding: 20px 24px;
       font-size: 14px;
       line-height: 1.5;
       overflow-y: auto;
@@ -720,43 +808,54 @@
 
     .final-report-box {
       background: #ffffff;
-      border: 2.5px solid var(--ui-border);
-      border-radius: 8px;
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
       padding: 12px 14px;
-      font-family: 'Share Tech Mono', 'Courier New', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 12px;
       line-height: 1.45;
       text-align: left;
       white-space: pre-wrap;
       user-select: text;
       cursor: text;
+      box-shadow: inset 2px 2px 0px rgba(25, 21, 30, 0.12);
       color: var(--efaf-black);
       max-height: 175px;
       overflow-y: auto;
     }
 
+    .final-report-box::selection {
+      background: var(--efaf-blue-text);
+      color: #ffffff;
+    }
+
     .final-task-box {
       margin-top: 14px;
-      background: #fef5dc;
-      border: 2px solid var(--ui-border);
+      background: #fff6db;
+      border: 2px solid var(--border-main);
       border-left: 6px solid var(--efaf-yellow);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 12px 14px;
       text-align: left;
     }
 
     /* Rodapé da Janela */
     .retro-statusbar {
-      background: var(--ui-surface-muted);
-      border-top: 2.5px solid var(--ui-border);
-      padding: 8px 14px;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 13px;
+      background: var(--surface-panel);
+      border-top: 2.5px solid var(--border-main);
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
       display: flex;
       justify-content: space-between;
       align-items: center;
       color: var(--efaf-black);
-      font-weight: bold;
+    }
+
+    .brand-footer-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--efaf-blue-text);
     }
 
     /* Responsividade */
@@ -782,21 +881,24 @@
   <!-- Barra de Informações do Sistema -->
   <div class="retro-topbar">
     <div class="title">
-      <span>🖥️ TERMINAL_SEGURANCA_V1.99.EXE</span>
+      <span class="sys-exe-name">🖥️ TERMINAL_SEGURANCA_V1.99.EXE</span>
       <span class="status-badge" id="statusBadge">FIREWALL 1 ATIVO</span>
     </div>
-    <div style="display: flex; align-items: center; gap: 8px;">
-      <button id="soundToggleBtn" class="win-btn" onclick="toggleAudio()" style="font-size: 12px; padding: 2px 10px; height: 28px; width: auto;" title="Ativar ou desativar efeitos sonoros retrô">
+    <div class="topbar-right">
+      <button id="soundToggleBtn" class="win-btn sound-btn" onclick="toggleAudio()" title="Ativar ou desativar efeitos sonoros retrô">
         🔊 SOM: ON
       </button>
-      <div id="clockDisplay" class="font-mono" style="background: var(--efaf-black); color: var(--efaf-green); border: 2px solid var(--ui-border); border-radius: 6px; padding: 4px 10px; font-size: 13px;">09:45:12</div>
+      <div id="clockDisplay" class="clock-pill">09:45:12</div>
     </div>
   </div>
 
   <!-- Janela Principal -->
   <main class="main-window">
     <div class="title-bar">
-      <span>🛡️ PROTOCOLO ESCAPE: PORTA DE FIREWALL 1</span>
+      <div class="title-bar-left">
+        <span class="dev-tag">&lt;/&gt;</span>
+        <span>🛡️ PROTOCOLO ESCAPE: PORTA DE FIREWALL 1</span>
+      </div>
       <div class="title-bar-controls">
         <button class="win-btn" title="Minimizar">_</button>
         <button class="win-btn" title="Maximizar">□</button>
@@ -823,17 +925,18 @@
     <section id="phase1" class="tab-content active">
       <div class="sunken-panel">
         <h2>ENIGMA 1.1: A Mensagem Escondida</h2>
+        <span class="phase-pill pink">Fase 01 // Seleção</span>
       </div>
 
       <div class="banner-warning">
-        <span style="font-size: 20px;">👁️</span>
+        <span>👁️</span>
         <span>
           "O que não pode ser visto, precisa ser revelado."<br>
           Leia a mensagem deixada pelo Guardião e desvende a charada. Use seus conhecimentos sobre como selecionar textos para resolver o enigma.
         </span>
       </div>
 
-      <!-- Caixa com texto branco sobre fundo branco -->
+      <!-- Caixa com texto branco sobre fundo branco (sem elementos sobrepostos) -->
       <div class="invisible-box-container">
         <div class="invisible-box" id="invisibleBox" title="Selecione este texto com o mouse">
 [LOG_ERRO_99] O Guardião exige um teste de visão e lógica.
@@ -843,19 +946,19 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
         </div>
       </div>
 
-      <!-- Barra de Ação de Seleção e Cópia -->
+      <!-- Barra de Ação de Seleção e Cópia (posicionada FORA da caixa para não cobrir a mensagem) -->
       <div class="selection-action-bar">
         <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; min-width: 0; flex: 1;">
           <strong style="white-space: nowrap;">🖱️ Texto selecionado:</strong>
-          <div id="selectionPreview" style="background: #ffffff; border: 2px solid var(--ui-border); border-radius: 6px; padding: 4px 10px; font-family: 'Share Tech Mono', monospace; font-size: 13px; min-height: 28px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #5b5766; font-style: italic; display: flex; align-items: center;">
+          <div id="selectionPreview" class="selection-preview-box">
             Arraste o cursor do mouse sobre o quadro branco acima para revelar o texto
           </div>
         </div>
         <button 
           id="copySelectedBtn" 
-          class="retro-btn" 
+          class="retro-btn secondary" 
           disabled
-          style="font-size: 13px; padding: 6px 14px; opacity: 0.5; cursor: not-allowed; white-space: nowrap;"
+          style="font-size: 12px; padding: 6px 14px; opacity: 0.5; cursor: not-allowed; white-space: nowrap;"
           onclick="copySelectedText()"
           title="Selecione o texto com o mouse primeiro"
         >
@@ -874,7 +977,7 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
         <button type="button" class="retro-btn" onclick="pasteToInput()" title="Colar texto da Área de Transferência">
           <span>📋</span> Colar
         </button>
-        <button class="retro-btn retro-btn-primary" onclick="validatePhase1()">
+        <button class="retro-btn primary" onclick="validatePhase1()">
           <span>▶</span> Executar
         </button>
       </div>
@@ -888,15 +991,16 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
     <section id="phase2" class="tab-content">
       <div class="sunken-panel">
         <h2>ENIGMA 1.2: O Campo Minado de Pop-ups</h2>
+        <span class="phase-pill blue">Fase 02 // Duplo Clique</span>
       </div>
 
-      <div class="banner-warning banner-info">
-        <span style="font-size: 20px;">⚡</span>
+      <div class="banner-warning info-blue">
+        <span>⚡</span>
         <span>ATENÇÃO: Dê <strong>DUPLO CLIQUE RÁPIDO</strong> com o mouse para eliminar todos os 10 Trojans e desbloquear o Enigma 1.3!</span>
       </div>
 
       <div class="arena-status">
-        <span id="virusCounterText" style="color: var(--efaf-yellow);">👾 Trojans restantes: 10 / 10</span>
+        <span id="virusCounterText">👾 Trojans restantes: 10 / 10</span>
         <span id="trojanHelpText" style="color: #b8e2ed; font-size: 12px;">🎯 Dê duplo clique em cada janela para eliminá-la</span>
       </div>
 
@@ -913,6 +1017,7 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
     <section id="phase3" class="tab-content">
       <div class="sunken-panel">
         <h2>ENIGMA 1.3: A Recuperação de Dados</h2>
+        <span class="phase-pill green">Fase 03 // Drag &amp; Drop</span>
       </div>
 
       <p style="font-size: 14px; margin-bottom: 14px; color: var(--efaf-black); font-weight: 500;">
@@ -949,11 +1054,11 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
       <!-- Arquivos Espalhados (Origem) -->
       <div class="files-pool-container">
         <div class="files-pool-title">
-          <span>&gt; ARQUIVOS CORROMPIDOS NA MEMÓRIA VOLÁTIL (ARRASTE PARA AS PASTAS ACIMA)</span>
+          <span>ARQUIVOS CORROMPIDOS NA MEMÓRIA VOLÁTIL (ARRASTE PARA AS PASTAS ACIMA)</span>
           <span id="filesRemainingLabel" style="color: var(--efaf-yellow);">9 restantes</span>
         </div>
         <div class="files-grid" id="filesGrid">
-          <!-- Os 9 arquivos são gerados aqui -->
+          <!-- Os 9 arquivos são gerados ou posicionados aqui -->
         </div>
       </div>
 
@@ -962,6 +1067,7 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
 
     <!-- Rodapé -->
     <footer class="retro-statusbar">
+      <span class="brand-footer-tag">SYS_MODE // RETRO-TECH_Y2K</span>
       <span id="globalProgress">Progresso: 0 de 3 Enigmas</span>
     </footer>
   </main>
@@ -976,14 +1082,14 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
       </div>
       <div class="victory-body">
         <h3 style="font-size: 20px; color: var(--efaf-green-text); margin-bottom: 6px;">ACESSO DE SEGURANÇA TOTALMENTE CONCEDIDO!</h3>
-        <p style="font-size: 14px; color: var(--efaf-black); margin-bottom: 12px;">
+        <p style="font-size: 13.5px; color: var(--efaf-black); margin-bottom: 12px;">
           Parabéns, Recruta! Você quebrou as defesas do Guardião e completou com maestria todas as três provas de competência digital.
         </p>
 
         <!-- RELATÓRIO FINAL COM A CHAVE INCLUÍDA NO TEXTO -->
         <div style="text-align: left; margin: 10px 0 6px; font-size: 12px; font-weight: 700; color: var(--efaf-black); display: flex; justify-content: space-between; align-items: center;">
           <span>📄 RELATÓRIO FINAL DE AUDITORIA E DESBLOQUEIO:</span>
-          <span style="font-size: 11px; font-weight: 600; color: var(--efaf-blue-text);">Selecione com o mouse</span>
+          <span style="font-size: 11px; font-weight: 500; color: var(--efaf-blue-text);">Selecione com o mouse</span>
         </div>
         <div id="finalReportText" class="final-report-box" onmouseup="trackFinalReportSelection()">============================================================
        RELATÓRIO TÉCNICO DE AUDITORIA E DESBLOQUEIO
@@ -1008,20 +1114,20 @@ NÍVEL DE PERMISSÃO: AUTORIZADO PARA AVANÇAR À PORTA 2
           <div style="font-family: 'Instrument Sans', sans-serif; font-weight: 700; font-size: 14px; color: var(--efaf-black); margin-bottom: 4px;">
             🎯 TAREFA FINAL DO PROTOCOLO:
           </div>
-          <p style="font-size: 13px; color: var(--efaf-black); margin-bottom: 10px;">
+          <p style="font-size: 12.5px; color: var(--efaf-black); margin-bottom: 10px;">
             Para validar sua credencial de segurança, use o <strong>MOUSE</strong> para selecionar todo o texto do relatório acima e em seguida clique no botão <strong>"Copiar"</strong> abaixo. Depois, cole o texto no documento de texto que criamos na pasta do Google Drive.
           </p>
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <button type="button" id="finalCopyBtn" class="retro-btn retro-btn-primary" onclick="copyFinalReportSelection()" style="padding: 6px 16px; font-size: 13px;">
+            <button type="button" id="finalCopyBtn" class="retro-btn secondary" onclick="copyFinalReportSelection()" style="padding: 6px 16px; font-size: 13px;">
               📋 Copiar
             </button>
-            <span id="finalSelectedPreview" style="font-size: 12px; font-style: italic; color: #4a4654;">(Nenhum texto selecionado ainda)</span>
+            <span id="finalSelectedPreview" style="font-size: 12px; font-style: italic; color: #4b5563;">(Nenhum texto selecionado ainda)</span>
           </div>
-          <div id="finalTaskFeedback" class="feedback-msg" style="margin-top: 10px; font-size: 13px;"></div>
+          <div id="finalTaskFeedback" class="feedback-msg" style="margin-top: 10px; font-size: 12.5px;"></div>
         </div>
 
         <div style="margin-top: 16px;">
-          <button class="retro-btn" style="margin: 0 auto;" onclick="restartEscapeRoom()">
+          <button class="retro-btn" onclick="restartEscapeRoom()">
             🔄 Reiniciar Missão da Porta 1
           </button>
         </div>
@@ -1030,9 +1136,13 @@ NÍVEL DE PERMISSÃO: AUTORIZADO PARA AVANÇAR À PORTA 2
   </div>
 
   <!-- =========================================================
-       LÓGICA JAVASCRIPT INTEGRADA (INALTERADA)
+       LÓGICA JAVASCRIPT INTEGRADA E COMENTADA (INTACTA)
        ========================================================= -->
   <script>
+    /* =========================================================
+       GERADOR DE EFEITOS SONOROS RETRÔ (WEB AUDIO API PURA)
+       100% autônomo, sem bibliotecas externas
+       ========================================================= */
     class RetroAudioEngine {
       constructor() {
         this.ctx = null;
@@ -1178,3 +1288,710 @@ NÍVEL DE PERMISSÃO: AUTORIZADO PARA AVANÇAR À PORTA 2
     }
 
     const soundFx = new RetroAudioEngine();
+
+    function toggleAudio() {
+      soundFx.enabled = !soundFx.enabled;
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) {
+        btn.textContent = soundFx.enabled ? '🔊 SOM: ON' : '🔇 SOM: OFF';
+      }
+    }
+
+    /* Estado global do Escape Room */
+    const gameState = {
+      phase1Solved: false,
+      phase2Solved: false,
+      phase3Solved: false,
+      currentTab: 1,
+      virusesRemaining: 10,
+      totalViruses: 10,
+      cdromsCount: 5,
+      files: [
+        { id: "f7", name: "jogo_cobrinha.exe", icon: "👾", targetFolder: "PROGRAMAS" },
+        { id: "f1", name: "boletim_1999.doc", icon: "📄", targetFolder: "DOCUMENTOS" },
+        { id: "f4", name: "foto_diretor.bmp", icon: "🖼️", targetFolder: "IMAGENS" },
+        { id: "f8", name: "antivirus.bat", icon: "👾", targetFolder: "PROGRAMAS" },
+        { id: "f2", name: "trabalho_ciencias.txt", icon: "📄", targetFolder: "DOCUMENTOS" },
+        { id: "f6", name: "logo_colegio.jpg", icon: "🖼️", targetFolder: "IMAGENS" },
+        { id: "f9", name: "discador_net.exe", icon: "👾", targetFolder: "PROGRAMAS" },
+        { id: "f3", name: "regras_escola.pdf", icon: "📄", targetFolder: "DOCUMENTOS" },
+        { id: "f5", name: "mascote_pixel.gif", icon: "🖼️", targetFolder: "IMAGENS" }
+      ],
+      folderCounts: {
+        DOCUMENTOS: 0,
+        IMAGENS: 0,
+        PROGRAMAS: 0
+      }
+    };
+
+    /* Relógio Retrô */
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clockDisplay').textContent = `${h}:${m}:${s}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    /* =========================================================
+       NAVEGAÇÃO POR ABAS
+       ========================================================= */
+    function switchTab(tabNum) {
+      if (tabNum === 2 && !gameState.phase1Solved) {
+        soundFx.playError();
+        alert("🔒 Acesso Negado! Você precisa concluir o Enigma 1.1 primeiro.");
+        return;
+      }
+      if (tabNum === 3 && !gameState.phase2Solved) {
+        soundFx.playError();
+        alert("🔒 Acesso Negado! Você precisa concluir o Enigma 1.2 primeiro.");
+        return;
+      }
+
+      soundFx.playClick();
+      gameState.currentTab = tabNum;
+
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`tabBtn${i}`);
+        const content = document.getElementById(`phase${i}`);
+        if (i === tabNum) {
+          btn.classList.add('active');
+          content.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+          content.classList.remove('active');
+        }
+      }
+
+      if (tabNum === 2 && !gameState.phase2Solved) {
+        initPhase2Arena();
+      }
+    }
+
+    function updateGlobalProgress() {
+      let count = 0;
+      if (gameState.phase1Solved) count++;
+      if (gameState.phase2Solved) count++;
+      if (gameState.phase3Solved) count++;
+      document.getElementById('globalProgress').textContent = `Progresso: ${count} de 3 Enigmas Resolvidos`;
+    }
+
+    /* =========================================================
+       LÓGICA DO ENIGMA 1.1: A Tinta Invisível & Botão de Cópia
+       ========================================================= */
+    let currentSelectedString = "";
+
+    function handleSelectionCheck() {
+      const selection = window.getSelection();
+      const btn = document.getElementById('copySelectedBtn');
+      const preview = document.getElementById('selectionPreview');
+      if (selection && !selection.isCollapsed) {
+        const text = selection.toString().trim();
+        if (text.length > 0) {
+          currentSelectedString = text;
+          if (btn) {
+            btn.disabled = false;
+            btn.style.opacity = '1';
+            btn.style.cursor = 'pointer';
+            btn.title = 'Copiar texto selecionado para a Área de Transferência';
+          }
+          if (preview) {
+            preview.textContent = text;
+            preview.style.color = '#1870a5';
+            preview.style.fontWeight = 'bold';
+            preview.style.fontStyle = 'normal';
+          }
+          return;
+        }
+      }
+    }
+
+    document.addEventListener('selectionchange', () => {
+      const selection = window.getSelection();
+      const box = document.getElementById('invisibleBox');
+      if (selection && !selection.isCollapsed && box && box.contains(selection.anchorNode)) {
+        handleSelectionCheck();
+      }
+    });
+
+    function copySelectedText() {
+      soundFx.playClick();
+      if (!currentSelectedString) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentSelectedString).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = currentSelectedString;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch(e) {}
+        document.body.removeChild(ta);
+      }
+
+      const btn = document.getElementById('copySelectedBtn');
+      if (btn) {
+        btn.textContent = '✅ Copiado!';
+        setTimeout(() => {
+          btn.textContent = '📋 Copiar Texto Selecionado';
+        }, 2000);
+      }
+    }
+
+    async function pasteToInput() {
+      soundFx.playClick();
+      let text = '';
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          text = await navigator.clipboard.readText();
+        }
+      } catch (e) {}
+
+      if (!text && currentSelectedString) {
+        text = currentSelectedString;
+      }
+
+      if (text) {
+        const input = document.getElementById('phase1Input');
+        input.value = text;
+        input.focus();
+      }
+    }
+
+    function validatePhase1() {
+      const input = document.getElementById('phase1Input');
+      const feedback = document.getElementById('phase1Feedback');
+      
+      const rawValue = input.value.trim().toLowerCase();
+      const normalizedValue = rawValue.normalize('NFD').replace(/[\u0300-\u036f]/g, "");
+
+      if (normalizedValue === "rato ingles" || rawValue === "rato inglês") {
+        soundFx.playSuccess();
+        gameState.phase1Solved = true;
+        feedback.className = "feedback-msg success";
+        feedback.innerHTML = "✅ ACESSO 1 LIBERADO! Charada decifrada com sucesso (Mouse = 'rato inglês'). A Porta 1.2 foi desbloqueada!";
+        
+        const tab1 = document.getElementById('tabBtn1');
+        tab1.classList.add('completed');
+        tab1.innerHTML = '<span>✔</span> Enigma 1.1';
+
+        const tab2 = document.getElementById('tabBtn2');
+        tab2.classList.remove('locked');
+        tab2.innerHTML = '<span>🔓</span> Enigma 1.2';
+
+        updateGlobalProgress();
+
+        setTimeout(() => {
+          switchTab(2);
+        }, 1200);
+      } else {
+        soundFx.playError();
+        feedback.className = "feedback-msg error";
+        feedback.innerHTML = "❌ ACESSO NEGADO! A resposta informada não confere com o item correto do [DADOS]. Selecione o texto invisível com o mouse, encontre a resposta da charada e copie apenas ela!";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function notifyKeyboardShortcutBlocked() {
+      soundFx.playAlert();
+      showTemporaryFeedback("phase1Feedback", "⚠️ ATALHO BLOQUEADO: Atalhos de teclado (Ctrl+C e Ctrl+V) estão desativados! Use apenas o MOUSE para selecionar, copiar e colar.", true);
+    }
+
+    window.addEventListener('keydown', function(e) {
+      const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+      if (isCtrlOrCmd && (e.key === 'c' || e.key === 'C' || e.key === 'v' || e.key === 'V')) {
+        const modal = document.getElementById('victoryModal');
+        if (modal && modal.classList.contains('show')) {
+          e.preventDefault();
+          e.stopPropagation();
+          const fb = document.getElementById('finalTaskFeedback');
+          if (fb) {
+            fb.className = "feedback-msg error";
+            fb.style.display = "block";
+            fb.innerHTML = "⚠️ ATALHO BLOQUEADO: Atalhos de teclado estão desativados! Use o mouse para selecionar todo o texto do relatório e clique no botão 'Copiar'.";
+          }
+          return;
+        }
+
+        if (gameState.currentTab === 1) {
+          e.preventDefault();
+          e.stopPropagation();
+          notifyKeyboardShortcutBlocked();
+        }
+      }
+    }, true);
+
+    const phase1InputEl = document.getElementById('phase1Input');
+    phase1InputEl.addEventListener('keydown', function(e) {
+      const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+      if (isCtrlOrCmd && (e.key === 'c' || e.key === 'C' || e.key === 'v' || e.key === 'V')) {
+        e.preventDefault();
+        e.stopPropagation();
+        notifyKeyboardShortcutBlocked();
+      } else if (e.key === 'Enter') {
+        validatePhase1();
+      }
+    });
+
+    phase1InputEl.addEventListener('paste', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      notifyKeyboardShortcutBlocked();
+    });
+
+    /* =========================================================
+       LÓGICA DO ENIGMA 1.2: O Campo Minado de Pop-ups (10 Trojans)
+       ========================================================= */
+    let arenaElements = [];
+    let arenaAnimationInterval = null;
+    const TOTAL_TROJANS = 10;
+
+    function initPhase2Arena() {
+      const arena = document.getElementById('popupArena');
+      if (!arena) return;
+      arena.innerHTML = '';
+      arenaElements = [];
+      gameState.eliminatedTrojans = 0;
+      gameState.virusesRemaining = TOTAL_TROJANS;
+      updatePhase2Status();
+
+      const arenaWidth = arena.clientWidth || 700;
+      const arenaHeight = arena.clientHeight || 380;
+
+      for (let i = 1; i <= TOTAL_TROJANS; i++) {
+        createTrojanElement(arena, arenaWidth, arenaHeight, i);
+      }
+
+      if (arenaAnimationInterval) clearInterval(arenaAnimationInterval);
+      arenaAnimationInterval = setInterval(moveArenaElements, 28);
+    }
+
+    function createTrojanElement(arena, maxWidth, maxHeight, index) {
+      const el = document.createElement('div');
+      el.className = 'virus-window';
+      el.id = `trojan-${index}`;
+      
+      el.innerHTML = `
+        <div class="virus-header">
+          <span>TROJAN_${index}</span>
+          <span>×</span>
+        </div>
+        <div class="virus-body">
+          ✕
+          <span>TROJAN</span>
+        </div>
+      `;
+
+      const x = Math.max(10, Math.min(maxWidth - 100, Math.random() * (maxWidth - 110)));
+      const y = Math.max(10, Math.min(maxHeight - 90, Math.random() * (maxHeight - 100)));
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+
+      const dirX = Math.random() > 0.5 ? 1 : -1;
+      const dirY = Math.random() > 0.5 ? 1 : -1;
+      const vx = dirX * (2.2 + Math.random() * 1.0);
+      const vy = dirY * (2.2 + Math.random() * 1.0);
+
+      let lastClickTime = 0;
+      function triggerDestroy(e) {
+        if (e) {
+          e.stopPropagation();
+          e.preventDefault();
+        }
+        destroyVirus(el);
+      }
+
+      el.ondblclick = triggerDestroy;
+
+      el.onclick = function(e) {
+        e.stopPropagation();
+        const now = Date.now();
+        if (now - lastClickTime < 500) {
+          triggerDestroy(e);
+          lastClickTime = 0;
+        } else {
+          lastClickTime = now;
+          soundFx.playClick();
+        }
+      };
+
+      arena.appendChild(el);
+      arenaElements.push({ el, x, y, vx, vy, type: 'virus' });
+    }
+
+    function moveArenaElements() {
+      const arena = document.getElementById('popupArena');
+      if (!arena) return;
+      const maxW = arena.clientWidth || 700;
+      const maxH = arena.clientHeight || 380;
+
+      for (let item of arenaElements) {
+        item.x += item.vx;
+        item.y += item.vy;
+
+        const elW = 94;
+        const elH = 82;
+
+        if (item.x <= 5) {
+          item.x = 5;
+          item.vx = Math.abs(item.vx);
+        } else if (item.x >= maxW - elW - 5) {
+          item.x = maxW - elW - 5;
+          item.vx = -Math.abs(item.vx);
+        }
+
+        if (item.y <= 5) {
+          item.y = 5;
+          item.vy = Math.abs(item.vy);
+        } else if (item.y >= maxH - elH - 5) {
+          item.y = maxH - elH - 5;
+          item.vy = -Math.abs(item.vy);
+        }
+
+        item.el.style.left = `${item.x}px`;
+        item.el.style.top = `${item.y}px`;
+      }
+    }
+
+    function destroyVirus(virusEl) {
+      if (!virusEl || virusEl.dataset.destroyed === 'true') return;
+      virusEl.dataset.destroyed = 'true';
+      virusEl.style.pointerEvents = 'none';
+      virusEl.onclick = null;
+      virusEl.ondblclick = null;
+
+      soundFx.playVirusPop();
+      virusEl.style.transform = "scale(0)";
+      setTimeout(() => {
+        if (virusEl.parentElement) {
+          virusEl.parentElement.removeChild(virusEl);
+        }
+      }, 150);
+
+      arenaElements = arenaElements.filter(item => item.el !== virusEl);
+      
+      gameState.eliminatedTrojans = (gameState.eliminatedTrojans || 0) + 1;
+      const remaining = Math.max(0, TOTAL_TROJANS - gameState.eliminatedTrojans);
+      gameState.virusesRemaining = remaining;
+      updatePhase2Status();
+
+      if (gameState.eliminatedTrojans >= TOTAL_TROJANS && !gameState.phase2Solved) {
+        gameState.phase2Solved = true;
+        soundFx.playSuccess();
+        if (arenaAnimationInterval) clearInterval(arenaAnimationInterval);
+
+        const feedback = document.getElementById('phase2Feedback');
+        if (feedback) {
+          feedback.className = "feedback-msg success";
+          feedback.style.display = "block";
+          feedback.innerHTML = "✅ ACESSO 2 LIBERADO! Todos os 10 Trojans foram eliminados pelo clique duplo rápido. O Enigma 1.3 foi desbloqueado!";
+        }
+
+        const tab2 = document.getElementById('tabBtn2');
+        if (tab2) {
+          tab2.classList.add('completed');
+          tab2.innerHTML = '<span>✔</span> Enigma 1.2';
+        }
+
+        const tab3 = document.getElementById('tabBtn3');
+        if (tab3) {
+          tab3.classList.remove('locked');
+          tab3.innerHTML = '<span>🔓</span> Enigma 1.3';
+        }
+
+        updateGlobalProgress();
+
+        setTimeout(() => {
+          switchTab(3);
+        }, 1300);
+      }
+    }
+
+    function updatePhase2Status() {
+      const el = document.getElementById('virusCounterText');
+      if (el) {
+        el.textContent = `👾 Trojans restantes: ${Math.max(0, gameState.virusesRemaining)} / 10`;
+      }
+    }
+
+    function showTemporaryFeedback(elementId, message, isError) {
+      const fb = document.getElementById(elementId);
+      fb.className = isError ? "feedback-msg error" : "feedback-msg success";
+      fb.textContent = message;
+      fb.style.display = "block";
+      setTimeout(() => {
+        if (fb.textContent === message) {
+          fb.style.display = "none";
+        }
+      }, 3500);
+    }
+
+    /* =========================================================
+       LÓGICA DO ENIGMA 1.3: Drag and Drop (Arrastar e Soltar)
+       ========================================================= */
+    function initPhase3() {
+      const grid = document.getElementById('filesGrid');
+      grid.innerHTML = '';
+
+      const shuffledFiles = [...gameState.files];
+      for (let i = shuffledFiles.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffledFiles[i], shuffledFiles[j]] = [shuffledFiles[j], shuffledFiles[i]];
+      }
+
+      shuffledFiles.forEach(file => {
+        const card = document.createElement('div');
+        card.className = 'file-card';
+        card.id = `card-${file.id}`;
+        card.draggable = true;
+        card.setAttribute('data-target', file.targetFolder);
+        card.setAttribute('data-id', file.id);
+
+        card.innerHTML = `
+          <span class="file-icon">${file.icon}</span>
+          <span class="file-name">${file.name}</span>
+        `;
+
+        card.ondragstart = function(e) {
+          soundFx.playClick();
+          e.dataTransfer.setData('text/plain', JSON.stringify({
+            id: file.id,
+            name: file.name,
+            targetFolder: file.targetFolder,
+            icon: file.icon
+          }));
+          card.style.opacity = '0.5';
+        };
+
+        card.ondragend = function(e) {
+          card.style.opacity = '1';
+        };
+
+        card.onclick = function() {
+          soundFx.playClick();
+          const target = prompt(`Para qual pasta deseja mover "${file.name}"?\nDigite: DOCUMENTOS, IMAGENS ou PROGRAMAS:`);
+          if (!target) return;
+          const cleanTarget = target.trim().toUpperCase();
+          if (cleanTarget === file.targetFolder) {
+            soundFx.playSuccess();
+            if (card.parentElement) card.parentElement.removeChild(card);
+            gameState.folderCounts[cleanTarget]++;
+            document.getElementById(`count-${cleanTarget}`).textContent = `${gameState.folderCounts[cleanTarget]} / 3 arquivos`;
+            const totalPlaced = gameState.folderCounts.DOCUMENTOS + gameState.folderCounts.IMAGENS + gameState.folderCounts.PROGRAMAS;
+            const remaining = 9 - totalPlaced;
+            document.getElementById('filesRemainingLabel').textContent = `${remaining} restantes`;
+            showTemporaryFeedback("phase3Feedback", `✅ Arquivo "${file.name}" arquivado em 📁 ${cleanTarget}!`, false);
+            if (totalPlaced === 9) {
+              triggerVictory();
+            }
+          } else {
+            soundFx.playError();
+            showTemporaryFeedback("phase3Feedback", `⚠️ Tipo de arquivo incompatível! O arquivo "${file.name}" não pertence à pasta 📁 ${cleanTarget}.`, true);
+          }
+        };
+
+        grid.appendChild(card);
+      });
+    }
+
+    function allowDrop(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-hover');
+    }
+
+    function dragLeave(e) {
+      e.currentTarget.classList.remove('drag-hover');
+    }
+
+    function handleDrop(e, targetFolderName) {
+      e.preventDefault();
+      const dropzone = e.currentTarget;
+      dropzone.classList.remove('drag-hover');
+
+      const dataStr = e.dataTransfer.getData('text/plain');
+      if (!dataStr) return;
+
+      const fileData = JSON.parse(dataStr);
+
+      if (fileData.targetFolder === targetFolderName) {
+        soundFx.playSuccess();
+        const cardEl = document.getElementById(`card-${fileData.id}`);
+        if (cardEl && cardEl.parentElement) {
+          cardEl.parentElement.removeChild(cardEl);
+        }
+
+        gameState.folderCounts[targetFolderName]++;
+        document.getElementById(`count-${targetFolderName}`).textContent = `${gameState.folderCounts[targetFolderName]} / 3 arquivos`;
+
+        const totalPlaced = gameState.folderCounts.DOCUMENTOS + gameState.folderCounts.IMAGENS + gameState.folderCounts.PROGRAMAS;
+        const remaining = 9 - totalPlaced;
+        document.getElementById('filesRemainingLabel').textContent = `${remaining} restantes`;
+
+        showTemporaryFeedback("phase3Feedback", `✅ Arquivo "${fileData.name}" arquivado em 📁 ${targetFolderName}!`, false);
+
+        if (totalPlaced === 9) {
+          triggerVictory();
+        }
+      } else {
+        soundFx.playError();
+        showTemporaryFeedback("phase3Feedback", `⚠️ Tipo de arquivo incompatível! O arquivo "${fileData.name}" não pertence à pasta 📁 ${targetFolderName}.`, true);
+      }
+    }
+
+    /* =========================================================
+       TAREFA FINAL: SELECIONAR COM MOUSE E COPIAR
+       ========================================================= */
+    let finalSelectedText = '';
+    let finalTaskCompleted = false;
+
+    function trackFinalReportSelection() {
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed) {
+        const text = sel.toString().trim();
+        if (text) {
+          finalSelectedText = text;
+          const preview = document.getElementById('finalSelectedPreview');
+          if (preview) {
+            const snippet = text.length > 25 ? text.substring(0, 25) + '...' : text;
+            preview.textContent = `Selecionado: "${snippet}"`;
+          }
+        }
+      }
+    }
+
+    document.addEventListener('selectionchange', function() {
+      const modal = document.getElementById('victoryModal');
+      if (modal && modal.classList.contains('show')) {
+        trackFinalReportSelection();
+      }
+    });
+
+    function copyFinalReportSelection() {
+      soundFx.playClick();
+      const sel = window.getSelection();
+      const activeText = (sel && !sel.isCollapsed ? sel.toString().trim() : '') || finalSelectedText;
+      const fb = document.getElementById('finalTaskFeedback');
+      const btn = document.getElementById('finalCopyBtn');
+
+      if (!activeText) {
+        soundFx.playAlert();
+        fb.className = "feedback-msg error";
+        fb.style.display = "block";
+        fb.innerHTML = "⚠️ NENHUM TEXTO SELECIONADO: Use o mouse para clicar, segurar e arrastar sobre todo o texto do relatório antes de clicar em Copiar!";
+        return;
+      }
+
+      const hasHeader = activeText.toLowerCase().includes('relat') || activeText.toLowerCase().includes('seguran');
+      const hasKey = activeText.includes('CHAVE-FIREWALL-ALPHA-1999') || activeText.toLowerCase().includes('chave de acesso');
+      if (activeText.length < 220 || !hasHeader || !hasKey) {
+        soundFx.playAlert();
+        fb.className = "feedback-msg error";
+        fb.style.display = "block";
+        fb.innerHTML = "⚠️ SELEÇÃO INCOMPLETA: É necessário selecionar TODO o texto do relatório com o mouse (arraste do início até o fim) antes de clicar em Copiar!";
+        return;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(activeText).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = activeText;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch(e) {}
+        document.body.removeChild(ta);
+      }
+
+      soundFx.playSuccess();
+      finalTaskCompleted = true;
+      btn.innerHTML = "✔ Texto Copiado!";
+      btn.style.background = "#6bbd4a";
+      btn.style.color = "#19151e";
+
+      fb.className = "feedback-msg success";
+      fb.style.display = "block";
+      fb.innerHTML = "✅ TAREFA FINAL CONCLUÍDA! Relatório copiado para a Área de Transferência. Agora, cole o texto no documento de texto que criamos na pasta do Google Drive!";
+    }
+
+    function triggerVictory() {
+      gameState.phase3Solved = true;
+      soundFx.playVictoryFanfare();
+      const status = document.getElementById('statusBadge');
+      if (status) {
+        status.textContent = 'PORTA 1 DESBLOQUEADA';
+        status.classList.add('unlocked');
+      }
+
+      const tab3 = document.getElementById('tabBtn3');
+      tab3.classList.add('completed');
+      tab3.innerHTML = '<span>✔</span> Enigma 1.3';
+
+      updateGlobalProgress();
+
+      const modal = document.getElementById('victoryModal');
+      modal.classList.add('show');
+    }
+
+    function restartEscapeRoom() {
+      soundFx.playClick();
+      const status = document.getElementById('statusBadge');
+      if (status) {
+        status.textContent = 'FIREWALL 1 ATIVO';
+        status.classList.remove('unlocked');
+      }
+
+      gameState.phase1Solved = false;
+      gameState.phase2Solved = false;
+      gameState.phase3Solved = false;
+      gameState.virusesRemaining = 10;
+      gameState.folderCounts = { DOCUMENTOS: 0, IMAGENS: 0, PROGRAMAS: 0 };
+      finalSelectedText = '';
+      finalTaskCompleted = false;
+
+      document.getElementById('count-DOCUMENTOS').textContent = '0 / 3 arquivos';
+      document.getElementById('count-IMAGENS').textContent = '0 / 3 arquivos';
+      document.getElementById('count-PROGRAMAS').textContent = '0 / 3 arquivos';
+      document.getElementById('filesRemainingLabel').textContent = '9 restantes';
+      document.getElementById('phase1Input').value = '';
+      document.getElementById('phase1Feedback').style.display = 'none';
+      document.getElementById('phase2Feedback').style.display = 'none';
+      document.getElementById('phase3Feedback').style.display = 'none';
+
+      const finalFb = document.getElementById('finalTaskFeedback');
+      if (finalFb) finalFb.style.display = 'none';
+      const finalPrev = document.getElementById('finalSelectedPreview');
+      if (finalPrev) finalPrev.textContent = '(Nenhum texto selecionado ainda)';
+      const finalBtn = document.getElementById('finalCopyBtn');
+      if (finalBtn) {
+        finalBtn.innerHTML = '📋 Copiar';
+        finalBtn.style.background = '';
+        finalBtn.style.color = '';
+      }
+
+      const t1 = document.getElementById('tabBtn1');
+      t1.className = 'tab-button active';
+      t1.innerHTML = '<span>🔒</span> Enigma 1.1';
+
+      const t2 = document.getElementById('tabBtn2');
+      t2.className = 'tab-button locked';
+      t2.innerHTML = '<span>🔒</span> Enigma 1.2';
+
+      const t3 = document.getElementById('tabBtn3');
+      t3.className = 'tab-button locked';
+      t3.innerHTML = '<span>🔒</span> Enigma 1.3';
+
+      document.getElementById('victoryModal').classList.remove('show');
+
+      updateGlobalProgress();
+      initPhase3();
+      switchTab(1);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initPhase3();
+    });
+  </script>
+</body>
+</html>
