@@ -895,13 +895,13 @@
     <!-- Abas Sequenciais dos 3 Enigmas -->
     <nav class="tab-bar">
       <button id="tabBtn1" class="tab-button active" onclick="switchTab(1)">
-    Enigma 1.1
+        <span></span> Enigma 1.1
       </button>
       <button id="tabBtn2" class="tab-button locked" onclick="switchTab(2)">
-      Enigma 1.2
+        <span></span> Enigma 1.2
       </button>
       <button id="tabBtn3" class="tab-button locked" onclick="switchTab(3)">
-       Enigma 1.3
+        <span></span> Enigma 1.3
       </button>
     </nav>
 
@@ -915,17 +915,20 @@
       </div>
 
       <div class="banner-warning">
+        <strong>
         <span>
-          "O que não pode ser visto, precisa ser revelado."<br><br>
+          "O que não pode ser visto, precisa ser revelado."<br>
           Leia a mensagem deixada pelo Guardião e desvende a charada. Use seus conhecimentos sobre como selecionar textos para resolver o enigma.
         </span>
+          </strong>
       </div>
 
       <!-- Caixa com texto branco sobre fundo branco (sem elementos sobrepostos) -->
       <div class="invisible-box-container">
         <div class="invisible-box" id="invisibleBox" title="Selecione este texto com o mouse">
+[LOG_ERRO_99] O Guardião exige um teste de visão e lógica. Identifique a resposta correta da charada no meio do lixo de dados abaixo e copie apenas ela:<br>
 Charada: "Tenho cauda, mas não sou bicho. Deslizo pela mesa, mas não tenho pernas. Um clique meu abre portas no mundo digital."<br>
-Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas ela:<br>
+
 [DADOS]: o teclado barulhento | a tela de vidro | rato inglês | o CD-ROM riscado
         </div>
       </div>
@@ -933,7 +936,7 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
       <!-- Barra de Ação de Seleção e Cópia (posicionada FORA da caixa para não cobrir a mensagem) -->
       <div class="selection-action-bar">
         <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; min-width: 0; flex: 1;">
-          <strong style="white-space: nowrap;">Texto selecionado:</strong>
+          <strong style="white-space: nowrap;"> Texto selecionado:</strong>
           <div id="selectionPreview" class="selection-preview-box">
             Arraste o cursor do mouse sobre o quadro branco acima para revelar o texto
           </div>
@@ -946,7 +949,7 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
           onclick="copySelectedText()"
           title="Selecione o texto com o mouse primeiro"
         >
-          Copiar Texto Selecionado
+          📋 Copiar Texto Selecionado
         </button>
       </div>
 
@@ -959,7 +962,7 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
           autocomplete="off"
         />
         <button type="button" class="retro-btn" onclick="pasteToInput()" title="Colar texto da Área de Transferência">
- Colar
+          <span>📋</span> Colar
         </button>
         <button class="retro-btn primary" onclick="validatePhase1()">
           <span>▶</span> Executar
@@ -984,7 +987,7 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
 
       <div class="arena-status">
         <span id="virusCounterText">👾 Trojans restantes: 10 / 10</span>
-        <span id="trojanHelpText" style="color: #b8e2ed; font-size: 12px;">Dê duplo clique em cada janela para eliminá-la</span>
+        <span id="trojanHelpText" style="color: #b8e2ed; font-size: 12px;">🎯 Dê duplo clique em cada janela para eliminá-la</span>
       </div>
 
       <div class="popup-arena" id="popupArena">
@@ -1004,7 +1007,7 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
       </div>
 
       <p style="font-size: 14px; margin-bottom: 14px; color: var(--efaf-black); font-weight: 500;">
-        A área de trabalho está uma bagunça e o Guardião exige organização total! Arraste os <strong>9 arquivos perdidos</strong> para suas respectivas pastas corretas.
+        <strong>A área de trabalho está uma bagunça e o Guardião exige organização total! Arraste os <strong>9 arquivos perdidos</strong> para suas respectivas pastas corretas.</strong>
       </p>
 
       <!-- 3 Pastas de Destino -->
@@ -1050,7 +1053,7 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
 
     <!-- Rodapé -->
     <footer class="retro-statusbar">
-       <span id="globalProgress">Progresso: 0 de 3 Enigmas</span>
+      <span id="globalProgress">Progresso: 0 de 3 Enigmas</span>
     </footer>
   </main>
 
@@ -1070,7 +1073,7 @@ Identifique a resposta correta no meio do lixo de dados abaixo e copie apenas el
 
         <!-- RELATÓRIO FINAL COM A CHAVE INCLUÍDA NO TEXTO -->
         <div style="text-align: left; margin: 10px 0 6px; font-size: 12px; font-weight: 700; color: var(--efaf-black); display: flex; justify-content: space-between; align-items: center;">
-          <span>RELATÓRIO FINAL DE AUDITORIA E DESBLOQUEIO:</span>
+          <span>📄 RELATÓRIO FINAL DE AUDITORIA E DESBLOQUEIO:</span>
           <span style="font-size: 11px; font-weight: 500; color: var(--efaf-blue-text);">Selecione com o mouse</span>
         </div>
         <div id="finalReportText" class="final-report-box" onmouseup="trackFinalReportSelection()">============================================================
@@ -1101,7 +1104,7 @@ NÍVEL DE PERMISSÃO: AUTORIZADO PARA AVANÇAR À PORTA 2
           </p>
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <button type="button" id="finalCopyBtn" class="retro-btn secondary" onclick="copyFinalReportSelection()" style="padding: 6px 16px; font-size: 13px;">
-              Copiar
+              📋 Copiar
             </button>
             <span id="finalSelectedPreview" style="font-size: 12px; font-style: italic; color: #4b5563;">(Nenhum texto selecionado ainda)</span>
           </div>
